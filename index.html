@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome Back Hema 💗</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Animated pink gradient background */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffc3a0, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Center container */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    color: white;
+}
+
+/* Countdown number */
+#countdown {
+    font-size: 100px;
+    font-weight: bold;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.text {
+    font-size: 28px;
+}
+
+/* Hidden welcome screen */
+#welcomeScreen {
+    display: none;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+.message {
+    font-size: 24px;
+    max-width: 600px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: hotpink;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- Countdown Screen -->
+<div class="container" id="countdownScreen">
+    <div class="text">Someone special is coming back 💗</div>
+    <div id="countdown">5</div>
+</div>
+
+<!-- Welcome Screen -->
+<div class="container" id="welcomeScreen">
+    <h1>Welcome Back Hema 🎀</h1>
+    <div style="font-size:22px; margin-top:-10px;">(Mangu 💗)</div>
+    <div class="message">
+        The hostel wasn't the same without you 💕<br><br>
+        The laughter, the chaos, the little moments…<br>
+        We missed everything.<br><br>
+        Come back soon. We're waiting for you. 💗
+    </div>
+    <button onclick="celebrate()">Click for extra love 🎉</button>
+</div>
+
+<script>
+
+// Countdown logic
+let count = 5;
+let countdownElement = document.getElementById("countdown");
+
+let interval = setInterval(() => {
+
+    count--;
+    countdownElement.innerText = count;
+
+    if(count === 0) {
+        clearInterval(interval);
+
+        document.getElementById("countdownScreen").style.display = "none";
+        document.getElementById("welcomeScreen").style.display = "flex";
+
+        launchConfetti();
+    }
+
+}, 1000);
+
+
+// Confetti
+function launchConfetti() {
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+}
+
+// Extra confetti button
+function celebrate() {
+    confetti({
+        particleCount: 300,
+        spread: 160,
+        origin: { y: 0.6 }
+    });
+}
+
+
+// Floating hearts generator
+function createHeart() {
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
